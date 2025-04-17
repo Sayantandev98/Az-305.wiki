@@ -32,3 +32,18 @@ A resource group is a group which has a unique name, a location and it is a glob
 ## Resource Tagging
 
 We use resource tagging to identify one resource from other. Its is a best practice to use resource tagging as it helps to organise and maintain resources as it contains metadata. It cannot be inherited.
+
+Why we use: 
+1. Resource Management 
+2. Cost management
+3. Operation management
+4. Security 
+5. Governance
+
+![image](https://github.com/user-attachments/assets/db877833-39c8-457c-b20b-872c5ed73d98)
+
+![image](https://github.com/user-attachments/assets/8ab33111-e614-451b-a234-b2ccbb227863)
+
+## Cost-Billing management
+
+https://docs.microsoft.com/en-us/azure/cost-management-billing/
