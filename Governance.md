@@ -22,3 +22,13 @@ Note: We can move subscriptions across management groups but not tenants
 3. Access Control: Apply role-based access control (RBAC) at the subscription level to manage permissions for different teams or users.
 
 4. Disaster Recovery: Use separate subscriptions for disaster recovery setups to ensure isolation and reliability
+
+## Resource Groups
+
+A resource group is a group which has a unique name, a location and it is a global service. It shares same life cycle. It is a logical container which logically organises resources and manage them.
+
+![image](https://github.com/user-attachments/assets/4a8d1887-c3a8-48eb-acbc-cbaf7fae2cae)
+
+## Resource Tagging
+
+We use resource tagging to identify one resource from other. Its is a best practice to use resource tagging as it helps to organise and maintain resources as it contains metadata. It cannot be inherited.
