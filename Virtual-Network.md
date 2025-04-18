@@ -1,0 +1,47 @@
+# **VNET Planning**
+
+1. **Naming**:
+   - Use a consistent naming convention to identify resources easily.
+   - Include key details like resource type, environment (e.g., dev, prod), and region (e.g., `vnet-prod-eastus`).
+   - Avoid special characters and keep names concise.
+
+2. **Region**:
+   - Deploy VNets in regions close to the users or workloads to minimize latency.
+   - Consider compliance, data residency, and disaster recovery requirements when selecting regions.
+
+3. **Address Space**:
+   - Define a non-overlapping private IP address range using CIDR (e.g., `10.0.0.0/16`).
+   - Plan for future scalability by reserving additional address space.
+
+4. **Subnet**:
+   - Divide the VNet into subnets to segment workloads (e.g., `10.0.1.0/24` for web, `10.0.2.0/24` for databases).
+   - Assign Network Security Groups (NSGs) to subnets for traffic control.
+
+5. **Traffic Filtering**:
+   - Use NSGs to allow or deny traffic based on IP, port, and protocol.
+   - Implement Application Security Groups (ASGs) for dynamic grouping of resources.
+
+6. **Traffic Routing**:
+   - Use system routes for default traffic routing within the VNet.
+   - Add custom routes for specific traffic flows, such as directing traffic through a firewall.
+
+7. **Name Resolution**:
+   - Use Azure-provided DNS for basic name resolution within the VNet.
+   - For advanced scenarios, configure Azure Private DNS zones or custom DNS servers.
+
+8. **Peering**:
+   - Connect VNets using VNet Peering for low-latency, high-bandwidth communication.
+   - Use global VNet Peering for VNets in different regions.
+
+9. **VPN Gateway**:
+   - Deploy a VPN Gateway for secure connectivity between on-premises networks and Azure.
+   - Use it for site-to-site, point-to-site, or VNet-to-VNet connections.
+
+10. **Permissions**:
+    - Assign RBAC (Role-Based Access Control) roles to manage access to VNets.
+    - Use least privilege principles to restrict access to only what is necessary.
+
+
+### What is Virtual Network
+
+An Azure Virtual Network (VNet) is a fundamental building block for your private network in Azure. It enables secure communication between Azure resources, the internet, and on-premises networks.
