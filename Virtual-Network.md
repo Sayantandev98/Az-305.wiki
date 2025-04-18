@@ -45,3 +45,7 @@
 ### What is Virtual Network
 
 An Azure Virtual Network (VNet) is a fundamental building block for your private network in Azure. It enables secure communication between Azure resources, the internet, and on-premises networks.
+
+![image](https://github.com/user-attachments/assets/a4bca041-a5fe-491d-a08f-aa8781e36fc1)
+
+
