@@ -1,4 +1,4 @@
-An **Azure landing zone** is a pre-configured environment in Azure that provides a scalable and secure foundation for cloud adoption. It follows key design principles to ensure consistency, governance, and best practices across multiple workloads.
+An **Azure landing zone** is an environment in Azure that provides a scalable and secure foundation for cloud adoption. It follows key design principles to ensure consistency, governance, and best practices across multiple workloads.
 
 ### **Key Features of Azure Landing Zones**
 - **Standardized Architecture**: Ensures a repeatable and modular infrastructure for deploying applications.
