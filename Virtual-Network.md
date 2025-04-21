@@ -53,7 +53,7 @@ An Azure Virtual Network (VNet) is a fundamental building block for your private
 
 We can communicate with Azure resources by:
 
-1: Azure Virtual Networks
+1. Azure Virtual Networks
 
 2. VNet Peering
 
