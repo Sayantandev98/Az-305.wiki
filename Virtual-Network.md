@@ -49,3 +49,23 @@ An Azure Virtual Network (VNet) is a fundamental building block for your private
 ![image](https://github.com/user-attachments/assets/a4bca041-a5fe-491d-a08f-aa8781e36fc1)
 
 
+## How to communicate within Azure Resources
+
+We can communicate with Azure resources by
+1: Azure Virtual Networks
+2. VNet Peering
+3. Azure Network service endpoints
+
+## How to communicate with On-Premises
+
+We can communicate with On-premises
+1. Points-to-Site VPN
+2. Site-to-Site VPN
+3. Azure Express Route
+
+## Vnet Peering
+
+![image](https://github.com/user-attachments/assets/2506cbd8-3340-45d0-9c42-4b8384a18bef)
+
+Global Peering: Connecting with the resources from one region to other.
+Regional peering: Connecting with the resources within the same region.
