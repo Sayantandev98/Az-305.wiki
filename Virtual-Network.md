@@ -58,9 +58,12 @@ We can communicate with Azure resources by
 
 ## How to communicate with On-Premises
 
-We can communicate with On-premises
+We can communicate with On-premises:
+
 1. Points-to-Site VPN
+
 2. Site-to-Site VPN
+
 3. Azure Express Route
 
 ## Vnet Peering
