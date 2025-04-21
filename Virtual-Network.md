@@ -51,15 +51,17 @@ An Azure Virtual Network (VNet) is a fundamental building block for your private
 
 ## How to communicate within Azure Resources
 
-We can communicate with Azure resources by
+We can communicate with Azure resources by:
+
 1: Azure Virtual Networks
+
 2. VNet Peering
+
 3. Azure Network service endpoints
 
 ## How to communicate with On-Premises
 
 We can communicate with On-premises:
-
 
 1. Points-to-Site VPN
 
