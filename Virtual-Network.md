@@ -60,6 +60,7 @@ We can communicate with Azure resources by
 
 We can communicate with On-premises:
 
+
 1. Points-to-Site VPN
 
 2. Site-to-Site VPN
