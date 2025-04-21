@@ -68,4 +68,5 @@ We can communicate with On-premises
 ![image](https://github.com/user-attachments/assets/2506cbd8-3340-45d0-9c42-4b8384a18bef)
 
 Global Peering: Connecting with the resources from one region to other.
+
 Regional peering: Connecting with the resources within the same region.
