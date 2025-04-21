@@ -76,3 +76,22 @@ We can communicate with On-premises:
 Global Peering: Connecting with the resources from one region to other.
 
 Regional peering: Connecting with the resources within the same region.
+
+## Create Vnets in Azure
+
+Step 1: Select resource group, Subscription, Give VNET name and Region
+
+![image](https://github.com/user-attachments/assets/3b7d9e69-6b02-43f9-a6cb-d951fccd8ba6)
+
+Step 2: Specify IP address, Subnet and CIDR blocks
+
+![image](https://github.com/user-attachments/assets/36e39078-4b17-47e0-8922-9465eff64233)
+
+Step 3: Specift tags
+
+![image](https://github.com/user-attachments/assets/6b3c2dd6-4be6-4847-b2ba-d99a8858cd67)
+
+
+Step 4: Review + Create
+
+
