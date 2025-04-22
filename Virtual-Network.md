@@ -95,3 +95,17 @@ Step 3: Specift tags
 Step 4: Review + Create
 
 
+# Connecting VMs on Vnets between 2 regions
+
+1. Step 1: Create VM
+
+![image](https://github.com/user-attachments/assets/08d94600-36c0-40b8-be38-cfdab96e9796)
+
+![image](https://github.com/user-attachments/assets/f3fe8e63-c30d-4f61-b1fc-4b982e4ed90e)
+
+![image](https://github.com/user-attachments/assets/b79fe76e-f1e4-4931-a6cf-33a502a88c6d)
+
+![image](https://github.com/user-attachments/assets/2e1016bb-56a7-4b9d-828f-24e5eb28e633)
+
+
+2. 
