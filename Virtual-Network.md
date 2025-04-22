@@ -138,5 +138,6 @@ Once the VMS are created check if the VMS are able to respond to each other
 
 * VNET Peering is done!! YAY
 
+# ExpressRoute
 
-
+Azure ExpressRoute is a service that enables private, dedicated connections between on-premises networks and Microsoft cloud services, bypassing the public internet. This enhances security, reliability, and performance for enterprise workloads. 
