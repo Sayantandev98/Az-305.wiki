@@ -112,3 +112,31 @@ Step 4: Review + Create
 
 ![image](https://github.com/user-attachments/assets/d675916b-aa68-4be4-835c-548a420c5c40)
 
+# VNET PEERING
+
+Once the VMS are created check if the VMS are able to respond to each other
+
+1. Login to RDP using public IP
+
+2. Start+R -> mstsc -> VM name -> VM not found
+
+![image](https://github.com/user-attachments/assets/8206c87c-0bf0-4ffc-bd81-1f9cd3091e33)
+
+3. We need to configure peering
+
+* Go to Virtual Networks -> Open {VNET} -> Settings -> Peering -> Add Peering
+
+![image](https://github.com/user-attachments/assets/02b266c6-5f9c-4e94-8b90-766a936b2be8)
+
+* VNET is created
+
+![image](https://github.com/user-attachments/assets/271542c2-8e3c-4151-852f-2113d413573a)
+
+* Now login to VM1 and put VM2 private IP
+
+![image](https://github.com/user-attachments/assets/ddadb6be-4ca0-4824-b06a-93b20df20e2f)
+
+* VNET Peering is done!! YAY
+
+
+
