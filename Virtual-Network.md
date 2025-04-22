@@ -108,4 +108,7 @@ Step 4: Review + Create
 ![image](https://github.com/user-attachments/assets/2e1016bb-56a7-4b9d-828f-24e5eb28e633)
 
 
-2. 
+2. Review + Create then Deploy
+
+![image](https://github.com/user-attachments/assets/d675916b-aa68-4be4-835c-548a420c5c40)
+
