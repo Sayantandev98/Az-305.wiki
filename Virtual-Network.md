@@ -112,7 +112,7 @@ Step 4: Review + Create
 
 ![image](https://github.com/user-attachments/assets/d675916b-aa68-4be4-835c-548a420c5c40)
 
-# VNET PEERING
+# VNET PEERING (Demo)
 
 Once the VMS are created check if the VMS are able to respond to each other
 
