@@ -128,7 +128,7 @@ Once the VMS are created check if the VMS are able to respond to each other
 
 ![image](https://github.com/user-attachments/assets/02b266c6-5f9c-4e94-8b90-766a936b2be8)
 
-* VNET is created
+* VNET Peering is created
 
 ![image](https://github.com/user-attachments/assets/271542c2-8e3c-4151-852f-2113d413573a)
 
