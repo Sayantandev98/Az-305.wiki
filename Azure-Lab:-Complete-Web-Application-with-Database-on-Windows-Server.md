@@ -185,6 +185,8 @@ By the end of this lab, you will have:
 5. Click **"Create"**
 6. **Wait 5-10 minutes** for deployment to complete
 
+<img width="1572" height="260" alt="image" src="https://github.com/user-attachments/assets/dcfacc80-041d-4493-9653-e921ea482df2" />
+
 ---
 
 # **PHASE 3: Create Azure SQL Database**
