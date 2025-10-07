@@ -51,6 +51,8 @@ By the end of this lab, you will have:
    - **Region**: `East US` (or your preferred region)
 5. Click **"Review + Create"** → **"Create"**
 
+<img width="880" height="291" alt="image" src="https://github.com/user-attachments/assets/57a97b8c-3d0f-48ee-bbb0-3b3684f5e6ee" />
+
 ---
 
 ## **Step 2: Create Virtual Network**
@@ -65,10 +67,12 @@ By the end of this lab, you will have:
    - **IPv4 address space**: `10.0.0.0/16`
    - Click **"+ Add subnet"**:
      - **Subnet name**: `WebSubnet`
-     - **Subnet address range**: `10.0.1.0/24`
+     - **Subnet address range**: `10.0.2.0/24`
    - Click **"Add"**
 5. **Security tab**: Leave defaults
 6. Click **"Review + Create"** → **"Create"**
+
+<img width="635" height="227" alt="image" src="https://github.com/user-attachments/assets/ba4410c9-51c4-44b9-b50f-46869503f5cd" />
 
 ---
 
@@ -81,8 +85,13 @@ By the end of this lab, you will have:
    - **Name**: `NSG-WebServer`
    - **Region**: `East US`
 4. Click **"Review + Create"** → **"Create"**
+
+<img width="768" height="203" alt="image" src="https://github.com/user-attachments/assets/2cc25c36-0202-4191-be8f-df23b97cf425" />
+
 5. Once created, click **"Go to resource"**
 6. Add inbound security rules:
+
+<img width="789" height="520" alt="image" src="https://github.com/user-attachments/assets/a5fd4f51-9c23-4999-a314-8b56d98afaa9" />
 
 ### **Rule 1: Allow RDP**
 - Click **"Inbound security rules"** → **"+ Add"**
@@ -97,6 +106,8 @@ By the end of this lab, you will have:
   - **Name**: `Allow-RDP`
 - Click **"Add"**
 
+<img width="558" height="870" alt="image" src="https://github.com/user-attachments/assets/ee804e64-b399-418d-a70b-00b015ede752" />
+
 ### **Rule 2: Allow HTTP**
 - Click **"+ Add"**
   - **Source**: `Any`
@@ -110,6 +121,8 @@ By the end of this lab, you will have:
   - **Name**: `Allow-HTTP`
 - Click **"Add"**
 
+<img width="559" height="820" alt="image" src="https://github.com/user-attachments/assets/e8f08ea6-d5ef-4f01-b37d-5c2e28070905" />
+
 ### **Rule 3: Allow HTTPS**
 - Click **"+ Add"**
   - **Source**: `Any`
@@ -121,6 +134,8 @@ By the end of this lab, you will have:
   - **Priority**: `320`
   - **Name**: `Allow-HTTPS`
 - Click **"Add"**
+
+<img width="560" height="826" alt="image" src="https://github.com/user-attachments/assets/f88819d2-e1bd-4da6-b0ef-ff76cfa72173" />
 
 ---
 
