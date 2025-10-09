@@ -95,7 +95,7 @@ By the end of this lab, you will have:
 
 ### **Rule 1: Allow RDP**
 - Click **"Inbound security rules"** → **"+ Add"**
-  - **Source**: `My IP address` (or specific IP)
+  - **Source**: `0.0.0.0/0`
   - **Source port ranges**: `*`
   - **Destination**: `Any`
   - **Service**: `RDP`
@@ -201,13 +201,16 @@ By the end of this lab, you will have:
 - **Resource group**: `RG-TechStore-Prod`
 - **Database name**: `sqldb-employeedirectory`
 - **Server**: Click **"Create new"**
-  - **Server name**: `sqlserver-techstore-[unique-number]` (must be globally unique)
+  - **Server name**: `sqlserver-techstore` (must be globally unique)
   - **Location**: `East US`
   - **Authentication method**: `Use SQL authentication`
   - **Server admin login**: `sqladmin`
   - **Password**: `TechStore@SQL2024!`
   - **Confirm password**: Re-enter password
   - Click **"OK"**
+
+<img width="742" height="743" alt="image" src="https://github.com/user-attachments/assets/82b5eb50-d341-496d-a754-28f418eb062b" />
+
 - **Want to use SQL elastic pool?**: `No`
 - **Workload environment**: `Development`
 - **Compute + storage**: Click **"Configure database"**
