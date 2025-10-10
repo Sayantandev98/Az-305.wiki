@@ -679,6 +679,8 @@ public partial class _Default : System.Web.UI.Page
 
 3. **IMPORTANT**: In `Default.aspx.cs`, replace `sqlserver-techstore-XXXXX` with your actual SQL server name
 
+<img width="425" height="363" alt="image" src="https://github.com/user-attachments/assets/2579df86-08ff-45d7-854f-facb3bf11bd2" />
+
 ---
 
 ## **Step 15: Configure IIS for ASP.NET**
@@ -688,10 +690,15 @@ public partial class _Default : System.Web.UI.Page
 3. Right-click **DefaultAppPool** → **Basic Settings**
 4. Set **.NET CLR version** to **.NET CLR Version v4.0.30319**
 5. Click **OK**
+
+<img width="1422" height="553" alt="image" src="https://github.com/user-attachments/assets/7d5418f6-3486-42f6-9607-1b1ab084f5e0" />
+
 6. Right-click **DefaultAppPool** → **Advanced Settings**
 7. Set **Enable 32-Bit Applications** to **False**
 8. Click **OK**
 9. Click **Application Pools** → Select **DefaultAppPool** → Click **Recycle** on the right
+
+<img width="1180" height="541" alt="image" src="https://github.com/user-attachments/assets/daa79a36-8104-4c89-b0ab-e4a2a1c3f68c" />
 
 ---
 
