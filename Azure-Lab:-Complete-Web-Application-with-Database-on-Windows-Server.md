@@ -346,6 +346,10 @@ Once logged into the VM:
 3. Click **"Connect"**
 4. Expand **Databases** → you should see **sqldb-employeedirectory**
 
+<img width="637" height="627" alt="image" src="https://github.com/user-attachments/assets/541c9f99-c4c5-4454-a578-b4f4d0aa7bd2" />
+
+<img width="312" height="483" alt="image" src="https://github.com/user-attachments/assets/d385c66e-3919-42e0-afb4-a7c05bdca853" />
+
 ---
 
 ## **Step 13: Create Employee Table**
@@ -381,6 +385,8 @@ SELECT * FROM Employees;
 
 3. Click **"Execute"** or press **F5**
 4. Verify 5 employees are displayed
+
+<img width="1152" height="606" alt="image" src="https://github.com/user-attachments/assets/3229d192-48fb-47a9-9187-a04c610749fd" />
 
 ---
 
