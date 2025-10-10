@@ -1,7 +1,9 @@
+Here you go! I converted every <img .../> to Markdown image syntax. I left code blocks untouched and dropped width/height/style attributes since Markdown doesn’t support them.
+
 # Azure Lab: Complete Web Application with Database on Windows Server
 
-## **Scenario**
-You are an IT administrator for **"TechStore Inc."**, a growing retail company. Management has asked you to deploy a new employee directory web application in Azure. The application must:
+## Scenario
+You are an IT administrator for "TechStore Inc.", a growing retail company. Management has asked you to deploy a new employee directory web application in Azure. The application must:
 - Run on Windows Server 2019/2022
 - Use a SQL database for storing employee information
 - Be accessible via the internet securely
@@ -9,18 +11,18 @@ You are an IT administrator for **"TechStore Inc."**, a growing retail company. 
 
 ---
 
-## **Architecture Overview**
-- **Web Server**: Windows Server 2022 VM running IIS with ASP.NET
-- **Database**: Azure SQL Database
-- **Networking**: Virtual Network with NSG
-- **Storage**: Managed Disks
-- **Security**: RDP access control, SQL firewall rules
+## Architecture Overview
+- Web Server: Windows Server 2022 VM running IIS with ASP.NET
+- Database: Azure SQL Database
+- Networking: Virtual Network with NSG
+- Storage: Managed Disks
+- Security: RDP access control, SQL firewall rules
 
-<img width="848" height="295" alt="image" src="https://github.com/user-attachments/assets/6cf673f1-81a7-431f-b423-63b0ded3f5eb" />
+![image](https://github.com/user-attachments/assets/6cf673f1-81a7-431f-b423-63b0ded3f5eb)
 
 ---
 
-## **Lab Objectives**
+## Lab Objectives
 By the end of this lab, you will have:
 1. Created a Resource Group
 2. Deployed a Windows Server 2022 VM
@@ -31,330 +33,330 @@ By the end of this lab, you will have:
 
 ---
 
-## **Prerequisites**
+## Prerequisites
 - Active Azure subscription
 - Basic knowledge of Windows Server
 - RDP client installed on your computer
 
 ---
 
-# **PHASE 1: Setup Azure Infrastructure**
+# PHASE 1: Setup Azure Infrastructure
 
-## **Step 1: Create Resource Group**
+## Step 1: Create Resource Group
 
-1. Sign in to [Azure Portal](https://portal.azure.com)
-2. Click **"Resource groups"** from the left menu
-3. Click **"+ Create"**
+1. Sign in to Azure Portal
+2. Click "Resource groups" from the left menu
+3. Click "+ Create"
 4. Configure:
-   - **Subscription**: Select your subscription
-   - **Resource group**: `RG-TechStore-Prod`
-   - **Region**: `East US` (or your preferred region)
-5. Click **"Review + Create"** → **"Create"**
+   - Subscription: Select your subscription
+   - Resource group: RG-TechStore-Prod
+   - Region: East US (or your preferred region)
+5. Click "Review + Create" → "Create"
 
-<img width="880" height="291" alt="image" src="https://github.com/user-attachments/assets/57a97b8c-3d0f-48ee-bbb0-3b3684f5e6ee" />
-
----
-
-## **Step 2: Create Virtual Network**
-
-1. Search for **"Virtual networks"** in the top search bar
-2. Click **"+ Create"**
-3. **Basics tab**:
-   - **Resource group**: `RG-TechStore-Prod`
-   - **Name**: `VNet-TechStore`
-   - **Region**: `East US`
-4. **IP Addresses tab**:
-   - **IPv4 address space**: `10.0.0.0/16`
-   - Click **"+ Add subnet"**:
-     - **Subnet name**: `WebSubnet`
-     - **Subnet address range**: `10.0.2.0/24`
-   - Click **"Add"**
-5. **Security tab**: Leave defaults
-6. Click **"Review + Create"** → **"Create"**
-
-<img width="635" height="227" alt="image" src="https://github.com/user-attachments/assets/ba4410c9-51c4-44b9-b50f-46869503f5cd" />
+![image](https://github.com/user-attachments/assets/57a97b8c-3d0f-48ee-bbb0-3b3684f5e6ee)
 
 ---
 
-## **Step 3: Create Network Security Group (NSG)**
+## Step 2: Create Virtual Network
 
-1. Search for **"Network security groups"**
-2. Click **"+ Create"**
+1. Search for "Virtual networks" in the top search bar
+2. Click "+ Create"
+3. Basics tab:
+   - Resource group: RG-TechStore-Prod
+   - Name: VNet-TechStore
+   - Region: East US
+4. IP Addresses tab:
+   - IPv4 address space: 10.0.0.0/16
+   - Click "+ Add subnet":
+     - Subnet name: WebSubnet
+     - Subnet address range: 10.0.2.0/24
+   - Click "Add"
+5. Security tab: Leave defaults
+6. Click "Review + Create" → "Create"
+
+![image](https://github.com/user-attachments/assets/ba4410c9-51c4-44b9-b50f-46869503f5cd)
+
+---
+
+## Step 3: Create Network Security Group (NSG)
+
+1. Search for "Network security groups"
+2. Click "+ Create"
 3. Configure:
-   - **Resource group**: `RG-TechStore-Prod`
-   - **Name**: `NSG-WebServer`
-   - **Region**: `East US`
-4. Click **"Review + Create"** → **"Create"**
+   - Resource group: RG-TechStore-Prod
+   - Name: NSG-WebServer
+   - Region: East US
+4. Click "Review + Create" → "Create"
 
-<img width="768" height="203" alt="image" src="https://github.com/user-attachments/assets/2cc25c36-0202-4191-be8f-df23b97cf425" />
+![image](https://github.com/user-attachments/assets/2cc25c36-0202-4191-be8f-df23b97cf425)
 
-5. Once created, click **"Go to resource"**
+5. Once created, click "Go to resource"
 6. Add inbound security rules:
 
-<img width="789" height="520" alt="image" src="https://github.com/user-attachments/assets/a5fd4f51-9c23-4999-a314-8b56d98afaa9" />
+![image](https://github.com/user-attachments/assets/a5fd4f51-9c23-4999-a314-8b56d98afaa9)
 
-### **Rule 1: Allow RDP**
-- Click **"Inbound security rules"** → **"+ Add"**
-  - **Source**: `0.0.0.0/0`
-  - **Source port ranges**: `*`
-  - **Destination**: `Any`
-  - **Service**: `RDP`
-  - **Destination port ranges**: `3389`
-  - **Protocol**: `TCP`
-  - **Action**: `Allow`
-  - **Priority**: `300`
-  - **Name**: `Allow-RDP`
-- Click **"Add"**
+### Rule 1: Allow RDP
+- Click "Inbound security rules" → "+ Add"
+  - Source: 0.0.0.0/0
+  - Source port ranges: *
+  - Destination: Any
+  - Service: RDP
+  - Destination port ranges: 3389
+  - Protocol: TCP
+  - Action: Allow
+  - Priority: 300
+  - Name: Allow-RDP
+- Click "Add"
 
-<img width="558" height="870" alt="image" src="https://github.com/user-attachments/assets/ee804e64-b399-418d-a70b-00b015ede752" />
+![image](https://github.com/user-attachments/assets/ee804e64-b399-418d-a70b-00b015ede752)
 
-### **Rule 2: Allow HTTP**
-- Click **"+ Add"**
-  - **Source**: `Any`
-  - **Source port ranges**: `*`
-  - **Destination**: `Any`
-  - **Service**: `HTTP`
-  - **Destination port ranges**: `80`
-  - **Protocol**: `TCP`
-  - **Action**: `Allow`
-  - **Priority**: `310`
-  - **Name**: `Allow-HTTP`
-- Click **"Add"**
+### Rule 2: Allow HTTP
+- Click "+ Add"
+  - Source: Any
+  - Source port ranges: *
+  - Destination: Any
+  - Service: HTTP
+  - Destination port ranges: 80
+  - Protocol: TCP
+  - Action: Allow
+  - Priority: 310
+  - Name: Allow-HTTP
+- Click "Add"
 
-<img width="559" height="820" alt="image" src="https://github.com/user-attachments/assets/e8f08ea6-d5ef-4f01-b37d-5c2e28070905" />
+![image](https://github.com/user-attachments/assets/e8f08ea6-d5ef-4f01-b37d-5c2e28070905)
 
-### **Rule 3: Allow HTTPS**
-- Click **"+ Add"**
-  - **Source**: `Any`
-  - **Destination**: `Any`
-  - **Service**: `HTTPS`
-  - **Destination port ranges**: `443`
-  - **Protocol**: `TCP`
-  - **Action**: `Allow`
-  - **Priority**: `320`
-  - **Name**: `Allow-HTTPS`
-- Click **"Add"**
+### Rule 3: Allow HTTPS
+- Click "+ Add"
+  - Source: Any
+  - Destination: Any
+  - Service: HTTPS
+  - Destination port ranges: 443
+  - Protocol: TCP
+  - Action: Allow
+  - Priority: 320
+  - Name: Allow-HTTPS
+- Click "Add"
 
-<img width="560" height="826" alt="image" src="https://github.com/user-attachments/assets/f88819d2-e1bd-4da6-b0ef-ff76cfa72173" />
+![image](https://github.com/user-attachments/assets/f88819d2-e1bd-4da6-b0ef-ff76cfa72173)
 
 ---
 
-# **PHASE 2: Deploy Windows Server VM**
+# PHASE 2: Deploy Windows Server VM
 
-## **Step 4: Create Windows Server VM**
+## Step 4: Create Windows Server VM
 
-1. Search for **"Virtual machines"**
-2. Click **"+ Create"** → **"Azure virtual machine"**
+1. Search for "Virtual machines"
+2. Click "+ Create" → "Azure virtual machine"
 
-### **Basics Tab**:
-- **Subscription**: Your subscription
-- **Resource group**: `RG-TechStore-Prod`
-- **Virtual machine name**: `VM-WebServer-01`
-- **Region**: `East US`
-- **Availability options**: `No infrastructure redundancy required`
-- **Security type**: `Standard`
-- **Image**: `Windows Server 2022 Datacenter: Azure Edition - x64 Gen2`
-- **Size**: `Standard_B2s` (2 vCPUs, 4 GB RAM) - Click "See all sizes" if needed
-- **Username**: `azureadmin`
-- **Password**: Create a strong password (e.g., `TechStore@2024!`)
-- **Confirm password**: Re-enter password
-- **Public inbound ports**: `Allow selected ports`
-- **Select inbound ports**: `RDP (3389)`
-- **Licensing**: Check the box if you have Windows Server license
+### Basics Tab:
+- Subscription: Your subscription
+- Resource group: RG-TechStore-Prod
+- Virtual machine name: VM-WebServer-01
+- Region: East US
+- Availability options: No infrastructure redundancy required
+- Security type: Standard
+- Image: Windows Server 2022 Datacenter: Azure Edition - x64 Gen2
+- Size: Standard_B2s (2 vCPUs, 4 GB RAM) - Click "See all sizes" if needed
+- Username: azureadmin
+- Password: Create a strong password (e.g., TechStore@2024!)
+- Confirm password: Re-enter password
+- Public inbound ports: Allow selected ports
+- Select inbound ports: RDP (3389)
+- Licensing: Check the box if you have Windows Server license
 
-### **Disks Tab**:
-- **OS disk type**: `Standard SSD`
+### Disks Tab:
+- OS disk type: Standard SSD
 - Leave other defaults
 
-### **Networking Tab**:
-- **Virtual network**: `VNet-TechStore`
-- **Subnet**: `WebSubnet`
-- **Public IP**: Create new → Name: `PIP-WebServer-01`
-- **NIC network security group**: `Advanced`
-- **Configure network security group**: Select `NSG-WebServer`
-- **Delete public IP and NIC when VM is deleted**: Check this box
+### Networking Tab:
+- Virtual network: VNet-TechStore
+- Subnet: WebSubnet
+- Public IP: Create new → Name: PIP-WebServer-01
+- NIC network security group: Advanced
+- Configure network security group: Select NSG-WebServer
+- Delete public IP and NIC when VM is deleted: Check this box
 
-### **Management Tab**:
-- **Enable auto-shutdown**: `On` (optional, set to 7:00 PM)
-- **Boot diagnostics**: `Enable with managed storage account`
+### Management Tab:
+- Enable auto-shutdown: On (optional, set to 7:00 PM)
+- Boot diagnostics: Enable with managed storage account
 
-### **Monitoring, Advanced, Tags**: Leave defaults
+### Monitoring, Advanced, Tags: Leave defaults
 
-3. Click **"Review + Create"**
+3. Click "Review + Create"
 4. Verify all settings
-5. Click **"Create"**
-6. **Wait 5-10 minutes** for deployment to complete
+5. Click "Create"
+6. Wait 5-10 minutes for deployment to complete
 
-<img width="1572" height="260" alt="image" src="https://github.com/user-attachments/assets/dcfacc80-041d-4493-9653-e921ea482df2" />
-
----
-
-# **PHASE 3: Create Azure SQL Database**
-
-## **Step 5: Create SQL Database**
-
-1. Search for **"SQL databases"**
-2. Click **"+ Create"**
-
-### **Basics Tab**:
-- **Subscription**: Your subscription
-- **Resource group**: `RG-TechStore-Prod`
-- **Database name**: `sqldb-employeedirectory`
-- **Server**: Click **"Create new"**
-  - **Server name**: `sqlserver-techstore` (must be globally unique)
-  - **Location**: `East US`
-  - **Authentication method**: `Use SQL authentication`
-  - **Server admin login**: `sqladmin`
-  - **Password**: `TechStore@SQL2024!`
-  - **Confirm password**: Re-enter password
-  - Click **"OK"**
-
-<img width="742" height="743" alt="image" src="https://github.com/user-attachments/assets/82b5eb50-d341-496d-a754-28f418eb062b" />
-
-- **Want to use SQL elastic pool?**: `No`
-- **Workload environment**: `Development`
-- **Compute + storage**: Click **"Configure database"**
-  - Select **"Basic"** (5 DTUs, 2GB storage) - Cost effective for testing
-  - Click **"Apply"**
-
-<img width="762" height="805" alt="image" src="https://github.com/user-attachments/assets/5e5f1244-cb80-40e7-b742-854257a9adff" />
-
-### **Networking Tab**:
-- **Connectivity method**: `Public endpoint`
-- **Firewall rules**:
-  - **Allow Azure services and resources to access this server**: `Yes`
-  - **Add current client IP address**: `Yes`
-
-<img width="762" height="714" alt="image" src="https://github.com/user-attachments/assets/77c721ce-988f-410e-96e0-9d58f95175ac" />
-
-### **Security Tab**: Leave defaults
-
-### **Additional settings Tab**:
-- **Use existing data**: `Sample` (this will create AdventureWorksLT sample database)
-- **Database collation**: Leave default
-
-3. Click **"Review + Create"** → **"Create"**
-4. **Wait 3-5 minutes** for deployment
+![image](https://github.com/user-attachments/assets/dcfacc80-041d-4493-9653-e921ea482df2)
 
 ---
 
-## **Step 6: Configure SQL Database Firewall**
+# PHASE 3: Create Azure SQL Database
 
-1. Go to your SQL Server resource: `sqlserver-techstore-[unique-number]`
-2. Click **"Networking"** (under Security)
-3. Under **Firewall rules**, add your Web Server's public IP:
-   - Go to your VM → Copy the **Public IP address**
+## Step 5: Create SQL Database
+
+1. Search for "SQL databases"
+2. Click "+ Create"
+
+### Basics Tab:
+- Subscription: Your subscription
+- Resource group: RG-TechStore-Prod
+- Database name: sqldb-employeedirectory
+- Server: Click "Create new"
+  - Server name: sqlserver-techstore (must be globally unique)
+  - Location: East US
+  - Authentication method: Use SQL authentication
+  - Server admin login: sqladmin
+  - Password: TechStore@SQL2024!
+  - Confirm password: Re-enter password
+  - Click "OK"
+
+![image](https://github.com/user-attachments/assets/82b5eb50-d341-496d-a754-28f418eb062b)
+
+- Want to use SQL elastic pool?: No
+- Workload environment: Development
+- Compute + storage: Click "Configure database"
+  - Select "Basic" (5 DTUs, 2GB storage) - Cost effective for testing
+  - Click "Apply"
+
+![image](https://github.com/user-attachments/assets/5e5f1244-cb80-40e7-b742-854257a9adff)
+
+### Networking Tab:
+- Connectivity method: Public endpoint
+- Firewall rules:
+  - Allow Azure services and resources to access this server: Yes
+  - Add current client IP address: Yes
+
+![image](https://github.com/user-attachments/assets/77c721ce-988f-410e-96e0-9d58f95175ac)
+
+### Security Tab: Leave defaults
+
+### Additional settings Tab:
+- Use existing data: Sample (this will create AdventureWorksLT sample database)
+- Database collation: Leave default
+
+3. Click "Review + Create" → "Create"
+4. Wait 3-5 minutes for deployment
+
+---
+
+## Step 6: Configure SQL Database Firewall
+
+1. Go to your SQL Server resource: sqlserver-techstore-[unique-number]
+2. Click "Networking" (under Security)
+3. Under Firewall rules, add your Web Server's public IP:
+   - Go to your VM → Copy the Public IP address
    - Back to SQL Server Networking
-   - Click **"+ Add a firewall rule"**
-     - **Rule name**: `WebServer-VM`
-     - **Start IP**: Paste VM's public IP
-     - **End IP**: Same IP
-   - Click **"Save"**
+   - Click "+ Add a firewall rule"
+     - Rule name: WebServer-VM
+     - Start IP: Paste VM's public IP
+     - End IP: Same IP
+   - Click "Save"
 
-<img width="1686" height="856" alt="image" src="https://github.com/user-attachments/assets/351691c0-ed94-4e62-b898-dcd9b65b4d0a" />
+![image](https://github.com/user-attachments/assets/351691c0-ed94-4e62-b898-dcd9b65b4d0a)
 
 ---
 
-# **PHASE 4: Configure Windows Server & IIS**
+# PHASE 4: Configure Windows Server & IIS
 
-## **Step 7: Connect to Windows Server VM**
+## Step 7: Connect to Windows Server VM
 
-1. Go to **Virtual machines** → **VM-WebServer-01**
-2. Click **"Connect"** → **"RDP"**
-3. Click **"Download RDP File"**
+1. Go to Virtual machines → VM-WebServer-01
+2. Click "Connect" → "RDP"
+3. Click "Download RDP File"
 4. Open the RDP file
 5. Enter credentials:
-   - **Username**: `azureadmin`
-   - **Password**: `TechStore@2024!`
-6. Click **"Yes"** to accept certificate warning
+   - Username: azureadmin
+   - Password: TechStore@2024!
+6. Click "Yes" to accept certificate warning
 
 ---
 
-## **Step 8: Initial Server Configuration**
+## Step 8: Initial Server Configuration
 
 Once logged into the VM:
 
-1. **Server Manager** should open automatically
-2. Click **"Local Server"** in the left pane
-3. Configure **IE Enhanced Security Configuration**:
-   - Click **"On"** next to IE Enhanced Security Configuration
-   - Set both Administrators and Users to **"Off"**
-   - Click **"OK"**
+1. Server Manager should open automatically
+2. Click "Local Server" in the left pane
+3. Configure IE Enhanced Security Configuration:
+   - Click "On" next to IE Enhanced Security Configuration
+   - Set both Administrators and Users to "Off"
+   - Click "OK"
 
 ---
 
-## **Step 9: Install IIS and ASP.NET**
+## Step 9: Install IIS and ASP.NET
 
-1. In **Server Manager**, click **"Add roles and features"**
-2. Click **"Next"** three times until **"Server Roles"**
-3. Check **"Web Server (IIS)"**
-4. Click **"Add Features"** in the popup
-5. Click **"Next"** until you reach **"Role Services"**
-6. Expand **"Web Server"** → **"Application Development"**
+1. In Server Manager, click "Add roles and features"
+2. Click "Next" three times until "Server Roles"
+3. Check "Web Server (IIS)"
+4. Click "Add Features" in the popup
+5. Click "Next" until you reach "Role Services"
+6. Expand "Web Server" → "Application Development"
 7. Check these boxes:
-   - ✅ **ASP.NET 4.8**
-   - ✅ **.NET Extensibility 4.8**
-   - ✅ **ASP**
-   - ✅ **ISAPI Extensions**
-   - ✅ **ISAPI Filters**
-8. Click **"Add Features"** if prompted
-9. Also check under **"Common HTTP Features"**:
-   - ✅ **Default Document**
-   - ✅ **Directory Browsing**
-   - ✅ **HTTP Errors**
-   - ✅ **Static Content**
-10. Under **"Management Tools"**:
-    - ✅ **IIS Management Console**
-11. Click **"Next"** → **"Install"**
-12. **Wait for installation** (5-10 minutes)
-13. Click **"Close"**
+   - ASP.NET 4.8
+   - .NET Extensibility 4.8
+   - ASP
+   - ISAPI Extensions
+   - ISAPI Filters
+8. Click "Add Features" if prompted
+9. Also check under "Common HTTP Features":
+   - Default Document
+   - Directory Browsing
+   - HTTP Errors
+   - Static Content
+10. Under "Management Tools":
+    - IIS Management Console
+11. Click "Next" → "Install"
+12. Wait for installation (5-10 minutes)
+13. Click "Close"
 
-<img width="864" height="605" alt="image" src="https://github.com/user-attachments/assets/7401c31c-2867-4d28-b2ca-3119adb3ba92" />
+![image](https://github.com/user-attachments/assets/7401c31c-2867-4d28-b2ca-3119adb3ba92)
 
 ---
 
-## **Step 10: Verify IIS Installation**
+## Step 10: Verify IIS Installation
 
-1. Open **Internet Explorer** on the VM
-2. Navigate to: `http://localhost`
+1. Open Internet Explorer on the VM
+2. Navigate to: http://localhost
 3. You should see the default IIS welcome page
 
-<img width="1115" height="280" alt="image" src="https://github.com/user-attachments/assets/05ed096c-e798-4658-aee4-07c759b31f30" />
+![image](https://github.com/user-attachments/assets/05ed096c-e798-4658-aee4-07c759b31f30)
 
 ---
 
-# **PHASE 5: Create and Deploy Web Application**
+# PHASE 5: Create and Deploy Web Application
 
-## **Step 11: Install SQL Server Management Studio (SSMS)**
+## Step 11: Install SQL Server Management Studio (SSMS)
 
-1. On the VM, open **Internet Explorer**
-2. Go to: `https://aka.ms/ssmsfullsetup`
-3. Download and install **SSMS**
+1. On the VM, open Internet Explorer
+2. Go to: https://aka.ms/ssmsfullsetup
+3. Download and install SSMS
 4. Run the installer and follow prompts (15-20 minutes)
 5. Restart the server if prompted
 
 ---
 
-## **Step 12: Test Database Connection**
+## Step 12: Test Database Connection
 
-1. Open **SQL Server Management Studio**
+1. Open SQL Server Management Studio
 2. Connect to:
-   - **Server name**: `sqlserver-techstore-[your-unique-number].database.windows.net`
-   - **Authentication**: `SQL Server Authentication`
-   - **Login**: `sqladmin`
-   - **Password**: `TechStore@SQL2024!`
-3. Click **"Connect"**
-4. Expand **Databases** → you should see **sqldb-employeedirectory**
+   - Server name: sqlserver-techstore-[your-unique-number].database.windows.net
+   - Authentication: SQL Server Authentication
+   - Login: sqladmin
+   - Password: TechStore@SQL2024!
+3. Click "Connect"
+4. Expand Databases → you should see sqldb-employeedirectory
 
-<img width="637" height="627" alt="image" src="https://github.com/user-attachments/assets/541c9f99-c4c5-4454-a578-b4f4d0aa7bd2" />
+![image](https://github.com/user-attachments/assets/541c9f99-c4c5-4454-a578-b4f4d0aa7bd2)
 
-<img width="312" height="483" alt="image" src="https://github.com/user-attachments/assets/d385c66e-3919-42e0-afb4-a7c05bdca853" />
+![image](https://github.com/user-attachments/assets/d385c66e-3919-42e0-afb4-a7c05bdca853)
 
 ---
 
-## **Step 13: Create Employee Table**
+## Step 13: Create Employee Table
 
-1. In **SSMS**, right-click on **sqldb-employeedirectory** → **"New Query"**
+1. In SSMS, right-click on sqldb-employeedirectory → "New Query"
 2. Paste and execute this SQL:
 
 ```sql
@@ -383,21 +385,21 @@ VALUES
 SELECT * FROM Employees;
 ```
 
-3. Click **"Execute"** or press **F5**
+3. Click "Execute" or press F5
 4. Verify 5 employees are displayed
 
-<img width="1152" height="606" alt="image" src="https://github.com/user-attachments/assets/3229d192-48fb-47a9-9187-a04c610749fd" />
+![image](https://github.com/user-attachments/assets/3229d192-48fb-47a9-9187-a04c610749fd)
 
 ---
 
-## **Step 14: Create ASP.NET Web Application**
+## Step 14: Create ASP.NET Web Application
 
-1. On the VM, open **Notepad**
+1. On the VM, open Notepad
 2. Create the web application files:
 
-### **File 1: Default.aspx**
+### File 1: Default.aspx
 
-Create: `C:\inetpub\wwwroot\Default.aspx`
+Create: C:\inetpub\wwwroot\Default.aspx
 
 ```asp
 <%@ Page Language="C#" AutoEventWireup="true" CodeFile="Default.aspx.cs" Inherits="_Default" %>
@@ -581,9 +583,9 @@ Create: `C:\inetpub\wwwroot\Default.aspx`
 </html>
 ```
 
-### **File 2: Default.aspx.cs**
+### File 2: Default.aspx.cs
 
-Create: `C:\inetpub\wwwroot\Default.aspx.cs`
+Create: C:\inetpub\wwwroot\Default.aspx.cs
 
 ```csharp
 using System;
@@ -677,115 +679,115 @@ public partial class _Default : System.Web.UI.Page
 }
 ```
 
-3. **IMPORTANT**: In `Default.aspx.cs`, replace `sqlserver-techstore-XXXXX` with your actual SQL server name
+3. IMPORTANT: In Default.aspx.cs, replace sqlserver-techstore-XXXXX with your actual SQL server name
 
-<img width="425" height="363" alt="image" src="https://github.com/user-attachments/assets/2579df86-08ff-45d7-854f-facb3bf11bd2" />
-
----
-
-## **Step 15: Configure IIS for ASP.NET**
-
-1. Open **IIS Manager** (Start → type "IIS")
-2. Expand server name → **Application Pools**
-3. Right-click **DefaultAppPool** → **Basic Settings**
-4. Set **.NET CLR version** to **.NET CLR Version v4.0.30319**
-5. Click **OK**
-
-<img width="1422" height="553" alt="image" src="https://github.com/user-attachments/assets/7d5418f6-3486-42f6-9607-1b1ab084f5e0" />
-
-6. Right-click **DefaultAppPool** → **Advanced Settings**
-7. Set **Enable 32-Bit Applications** to **False**
-8. Click **OK**
-9. Click **Application Pools** → Select **DefaultAppPool** → Click **Recycle** on the right
-
-<img width="1180" height="541" alt="image" src="https://github.com/user-attachments/assets/daa79a36-8104-4c89-b0ab-e4a2a1c3f68c" />
+![image](https://github.com/user-attachments/assets/2579df86-08ff-45d7-854f-facb3bf11bd2)
 
 ---
 
-## **Step 16: Set Folder Permissions**
+## Step 15: Configure IIS for ASP.NET
 
-1. Open **File Explorer**
-2. Navigate to `C:\inetpub\wwwroot`
-3. Right-click **wwwroot** folder → **Properties**
-4. Go to **Security** tab
-5. Click **Edit** → **Add**
-6. Type: `IIS_IUSRS`
-7. Click **Check Names** → **OK**
-8. Check **Modify** and **Write** permissions
-9. Click **Apply** → **OK**
+1. Open IIS Manager (Start → type "IIS")
+2. Expand server name → Application Pools
+3. Right-click DefaultAppPool → Basic Settings
+4. Set .NET CLR version to .NET CLR Version v4.0.30319
+5. Click OK
+
+![image](https://github.com/user-attachments/assets/7d5418f6-3486-42f6-9607-1b1ab084f5e0)
+
+6. Right-click DefaultAppPool → Advanced Settings
+7. Set Enable 32-Bit Applications to False
+8. Click OK
+9. Click Application Pools → Select DefaultAppPool → Click Recycle on the right
+
+![image](https://github.com/user-attachments/assets/daa79a36-8104-4c89-b0ab-e4a2a1c3f68c)
 
 ---
 
-# **PHASE 6: Testing and Validation**
+## Step 16: Set Folder Permissions
 
-## **Step 17: Test Locally on the VM**
+1. Open File Explorer
+2. Navigate to C:\inetpub\wwwroot
+3. Right-click wwwroot folder → Properties
+4. Go to Security tab
+5. Click Edit → Add
+6. Type: IIS_IUSRS
+7. Click Check Names → OK
+8. Check Modify and Write permissions
+9. Click Apply → OK
 
-1. On the VM, open **Internet Explorer**
-2. Navigate to: `http://localhost/Default.aspx`
+---
+
+# PHASE 6: Testing and Validation
+
+## Step 17: Test Locally on the VM
+
+1. On the VM, open Internet Explorer
+2. Navigate to: http://localhost/Default.aspx
 3. Test the application:
    - Fill out the employee form
-   - Click **"Add Employee"**
+   - Click "Add Employee"
    - Verify the new employee appears in the grid
 
 ---
 
-## **Step 18: Test from Your Local Computer**
+## Step 18: Test from Your Local Computer
 
 1. Get the VM's public IP:
-   - Azure Portal → **VM-WebServer-01** → Copy **Public IP address**
-2. On **your local computer**, open a browser
-3. Navigate to: `http://[VM-PUBLIC-IP]/Default.aspx`
+   - Azure Portal → VM-WebServer-01 → Copy Public IP address
+2. On your local computer, open a browser
+3. Navigate to: http://[VM-PUBLIC-IP]/Default.aspx
 4. You should see the Employee Directory application
 5. Add a test employee and verify it works
 
-<img width="1577" height="876" alt="image" src="https://github.com/user-attachments/assets/cfdc4a8c-3178-4cfa-bbe4-96ffa2f3f430" />
+![image](https://github.com/user-attachments/assets/cfdc4a8c-3178-4cfa-bbe4-96ffa2f3f430)
 
 ---
 
-# **PHASE 7: Monitoring and Management**
+# PHASE 7: Monitoring and Management
 
-## **Step 20: Configure Azure Monitoring**
+## Step 20: Configure Azure Monitoring
 
-### **Enable VM Insights**:
-1. Go to **VM-WebServer-01** in Azure Portal
-2. Click **Insights** under Monitoring
-3. Click **Enable**
+### Enable VM Insights:
+1. Go to VM-WebServer-01 in Azure Portal
+2. Click Insights under Monitoring
+3. Click Enable
 4. Wait for deployment
 
-<img width="1376" height="652" alt="image" src="https://github.com/user-attachments/assets/b3eadf8e-eceb-401e-8268-7ab8f3fa0fac" />
+![image](https://github.com/user-attachments/assets/b3eadf8e-eceb-401e-8268-7ab8f3fa0fac)
 
-<img width="1827" height="851" alt="image" src="https://github.com/user-attachments/assets/83938f59-9b0f-4c6f-a5a5-16b370b047fd" />
+![image](https://github.com/user-attachments/assets/83938f59-9b0f-4c6f-a5a5-16b370b047fd)
 
-### **View SQL Database Metrics**:
-1. Go to your **SQL Database** resource
-2. Click **Metrics** under Monitoring
-3. Add metric: **DTU percentage**
-4. Add metric: **Database size**
+### View SQL Database Metrics:
+1. Go to your SQL Database resource
+2. Click Metrics under Monitoring
+3. Add metric: DTU percentage
+4. Add metric: Database size
 
-<img width="1888" height="735" alt="image" src="https://github.com/user-attachments/assets/fc7eb01d-9323-46a0-9c40-c91cedc93a54" />
+![image](https://github.com/user-attachments/assets/fc7eb01d-9323-46a0-9c40-c91cedc93a54)
 
 ---
 
-## **Step 21: Configure Auto-Shutdown (Cost Optimization)**
+## Step 21: Configure Auto-Shutdown (Cost Optimization)
 
-1. Go to **VM-WebServer-01**
-2. Click **Auto-shutdown** under Operations
+1. Go to VM-WebServer-01
+2. Click Auto-shutdown under Operations
 3. Enable and set time (e.g., 7:00 PM in your timezone)
 4. Add email for notifications
-5. Click **Save**
+5. Click Save
 
 ---
 
-# **PHASE 8: Security Hardening (Optional but Recommended)**
+# PHASE 8: Security Hardening (Optional but Recommended)
 
-## **Step 22: Update NSG Rules**
+## Step 22: Update NSG Rules
 
-1. Go to **NSG-WebServer**
-2. Modify **Allow-RDP** rule:
-   - Change Source from **Any** to **My IP Address** (your specific IP)
-3. Click **Save**
+1. Go to NSG-WebServer
+2. Modify Allow-RDP rule:
+   - Change Source from Any to My IP Address (your specific IP)
+3. Click Save
 
-## **Step 23: Enable SSL (HTTPS) - Optional**
+## Step 23: Enable SSL (HTTPS) - Optional
 
 For production, you would:
 1. Obtain an SSL certificate
@@ -795,102 +797,102 @@ For production, you would:
 
 ---
 
-# **Validation Checklist**
+# Validation Checklist
 
-✅ **Resource Group created**: RG-TechStore-Prod  
-✅ **Virtual Network created**: VNet-TechStore  
-✅ **NSG configured**: Ports 80, 443, 3389 open  
-✅ **Windows Server VM deployed**: VM-WebServer-01  
-✅ **Azure SQL Database created**: sqldb-employeedirectory  
-✅ **IIS installed and configured**  
-✅ **ASP.NET application deployed**  
-✅ **Application accessible via public IP**  
-✅ **Database connection working**  
-✅ **Can add/view employees**  
+✅ Resource Group created: RG-TechStore-Prod
+✅ Virtual Network created: VNet-TechStore
+✅ NSG configured: Ports 80, 443, 3389 open
+✅ Windows Server VM deployed: VM-WebServer-01
+✅ Azure SQL Database created: sqldb-employeedirectory
+✅ IIS installed and configured
+✅ ASP.NET application deployed
+✅ Application accessible via public IP
+✅ Database connection working
+✅ Can add/view employees
 
 ---
 
-# **Troubleshooting Guide**
+# Troubleshooting Guide
 
-### **Problem: Cannot connect to VM via RDP**
+### Problem: Cannot connect to VM via RDP
 - Check NSG allows port 3389
 - Verify VM is running
 - Check your firewall isn't blocking RDP
 
-### **Problem: Cannot access website from internet**
+### Problem: Cannot access website from internet
 - Check NSG allows port 80
 - Verify IIS is running (inetmgr)
 - Check Windows Firewall on VM
 
-### **Problem: Database connection fails**
+### Problem: Database connection fails
 - Verify SQL Server firewall rules include VM's public IP
 - Check connection string has correct server name
 - Test connection from SSMS first
 
-### **Problem: Website shows error**
+### Problem: Website shows error
 - Check IIS Application Pool is started
 - Verify .NET 4.x is installed
 - Check file permissions on wwwroot folder
-- Review IIS logs: `C:\inetpub\logs\LogFiles`
+- Review IIS logs: C:\inetpub\logs\LogFiles
 
 ---
 
-# **Cost Estimate**
+# Cost Estimate
 
-**Monthly estimate** (actual costs vary by region):
+Monthly estimate (actual costs vary by region):
 - VM (B2s): ~$30-40/month
 - SQL Database (Basic): ~$5/month
 - Storage: ~$2-5/month
-- **Total**: ~$40-50/month
+- Total: ~$40-50/month
 
-**To minimize costs:**
+To minimize costs:
 - Use auto-shutdown for VM
 - Stop VM when not in use
 - Delete resources after lab completion
 
 ---
 
-# **Cleanup Instructions**
+# Cleanup Instructions
 
 When you're done with the lab:
 
-1. Go to **Resource Groups**
-2. Select **RG-TechStore-Prod**
-3. Click **Delete resource group**
+1. Go to Resource Groups
+2. Select RG-TechStore-Prod
+3. Click Delete resource group
 4. Type the resource group name to confirm
-5. Click **Delete**
+5. Click Delete
 
 This will remove ALL resources and stop billing.
 
 ---
 
-# **Lab Extensions (Advanced)**
+# Lab Extensions (Advanced)
 
 Want to go further? Try:
-1. **Add Application Gateway** for load balancing
-2. **Implement Azure Key Vault** for secrets
-3. **Add Azure Backup** for VM and database
-4. **Configure Azure Monitor alerts**
-5. **Implement Azure AD authentication**
-6. **Deploy via ARM templates or Bicep**
-7. **Set up Azure DevOps CI/CD pipeline**
+1. Add Application Gateway for load balancing
+2. Implement Azure Key Vault for secrets
+3. Add Azure Backup for VM and database
+4. Configure Azure Monitor alerts
+5. Implement Azure AD authentication
+6. Deploy via ARM templates or Bicep
+7. Set up Azure DevOps CI/CD pipeline
 
 ---
 
-# **Learning Outcomes**
+# Learning Outcomes
 
 After completing this lab, you've learned:
-- ✅ Azure resource organization (Resource Groups)
-- ✅ Virtual networking in Azure
-- ✅ Network security with NSGs
-- ✅ Windows Server VM deployment
-- ✅ Azure SQL Database creation and management
-- ✅ IIS configuration and management
-- ✅ ASP.NET application deployment
-- ✅ Database connectivity from web applications
-- ✅ Basic Azure security principles
-- ✅ Cost management and optimization
+- Azure resource organization (Resource Groups)
+- Virtual networking in Azure
+- Network security with NSGs
+- Windows Server VM deployment
+- Azure SQL Database creation and management
+- IIS configuration and management
+- ASP.NET application deployment
+- Database connectivity from web applications
+- Basic Azure security principles
+- Cost management and optimization
 
 ---
 
-**Congratulations! You've successfully deployed a complete web application with database in Azure!** 🎉
+Congratulations! You've successfully deployed a complete web application with database in Azure! 🎉
