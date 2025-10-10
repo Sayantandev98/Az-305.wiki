@@ -1,5 +1,3 @@
-Here you go! I converted every <img .../> to Markdown image syntax. I left code blocks untouched and dropped width/height/style attributes since Markdown doesn’t support them.
-
 # Azure Lab: Complete Web Application with Database on Windows Server
 
 ## Scenario
