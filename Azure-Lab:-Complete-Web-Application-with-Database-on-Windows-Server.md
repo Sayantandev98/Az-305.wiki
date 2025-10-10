@@ -217,11 +217,15 @@ By the end of this lab, you will have:
   - Select **"Basic"** (5 DTUs, 2GB storage) - Cost effective for testing
   - Click **"Apply"**
 
+<img width="762" height="805" alt="image" src="https://github.com/user-attachments/assets/5e5f1244-cb80-40e7-b742-854257a9adff" />
+
 ### **Networking Tab**:
 - **Connectivity method**: `Public endpoint`
 - **Firewall rules**:
   - **Allow Azure services and resources to access this server**: `Yes`
   - **Add current client IP address**: `Yes`
+
+<img width="762" height="714" alt="image" src="https://github.com/user-attachments/assets/77c721ce-988f-410e-96e0-9d58f95175ac" />
 
 ### **Security Tab**: Leave defaults
 
@@ -246,6 +250,8 @@ By the end of this lab, you will have:
      - **Start IP**: Paste VM's public IP
      - **End IP**: Same IP
    - Click **"Save"**
+
+<img width="1686" height="856" alt="image" src="https://github.com/user-attachments/assets/351691c0-ed94-4e62-b898-dcd9b65b4d0a" />
 
 ---
 
@@ -303,6 +309,8 @@ Once logged into the VM:
 12. **Wait for installation** (5-10 minutes)
 13. Click **"Close"**
 
+<img width="864" height="605" alt="image" src="https://github.com/user-attachments/assets/7401c31c-2867-4d28-b2ca-3119adb3ba92" />
+
 ---
 
 ## **Step 10: Verify IIS Installation**
@@ -310,6 +318,8 @@ Once logged into the VM:
 1. Open **Internet Explorer** on the VM
 2. Navigate to: `http://localhost`
 3. You should see the default IIS welcome page
+
+<img width="1115" height="280" alt="image" src="https://github.com/user-attachments/assets/05ed096c-e798-4658-aee4-07c759b31f30" />
 
 ---
 
