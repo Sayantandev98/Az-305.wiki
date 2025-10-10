@@ -738,19 +738,7 @@ public partial class _Default : System.Web.UI.Page
 4. You should see the Employee Directory application
 5. Add a test employee and verify it works
 
----
-
-## **Step 19: Verify Database Updates**
-
-1. Back on the **VM**, open **SSMS**
-2. Connect to your Azure SQL Database
-3. Run this query:
-
-```sql
-SELECT * FROM Employees ORDER BY EmployeeID DESC;
-```
-
-4. Verify you see all employees including the ones you just added
+<img width="1577" height="876" alt="image" src="https://github.com/user-attachments/assets/cfdc4a8c-3178-4cfa-bbe4-96ffa2f3f430" />
 
 ---
 
@@ -764,11 +752,17 @@ SELECT * FROM Employees ORDER BY EmployeeID DESC;
 3. Click **Enable**
 4. Wait for deployment
 
+<img width="1376" height="652" alt="image" src="https://github.com/user-attachments/assets/b3eadf8e-eceb-401e-8268-7ab8f3fa0fac" />
+
+<img width="1827" height="851" alt="image" src="https://github.com/user-attachments/assets/83938f59-9b0f-4c6f-a5a5-16b370b047fd" />
+
 ### **View SQL Database Metrics**:
 1. Go to your **SQL Database** resource
 2. Click **Metrics** under Monitoring
 3. Add metric: **DTU percentage**
 4. Add metric: **Database size**
+
+<img width="1888" height="735" alt="image" src="https://github.com/user-attachments/assets/fc7eb01d-9323-46a0-9c40-c91cedc93a54" />
 
 ---
 
